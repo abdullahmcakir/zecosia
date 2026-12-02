@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.gitignore
+Dockerfile
+.dockerignore
+README.md
+npm-debug.log*
+.env*
+*.tsbuildinfo
+# Kaynak (ham) medya dosyaları, uygulamada kullanılmıyor
+/hero-bg.png
+/hero-bg-none.png
+/hero-video-desktop-v4.mp4

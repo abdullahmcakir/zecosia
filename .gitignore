@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw source media (not used at runtime)
+/hero-bg.png
+/hero-bg-none.png
+/hero-video-desktop-v4.mp4

@@ -1,26 +1,219 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f6f6;
+  --foreground: #333333;
+  --muted: #a9a9a9;
+  --accent: #ef6b6b;
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-jost), Helvetica, Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Editions bölümü (referanstan ölçülen renkler). `inline` değil: değişkenler :root'ta da tanımlı olsun. */
+@theme {
+  --color-ed-cream: #f7f7ee;
+  --color-ed-beige: #dcdcd0;
+  --color-ed-ink: #292919;
+  --color-ed-muted: #5c5c4e;
+  --color-ed-faint: #a6a698;
+  --color-ed-violet: #8051ff;
+  --font-ed-ui: var(--font-inter), Helvetica, sans-serif;
+  --font-ed-display: var(--font-inter-tight), Helvetica, Arial, sans-serif;
+  --font-ed-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-ed-swash: var(--font-pinyon), var(--font-instrument-serif), serif;
+}
+
+/*
+ * Editions tipografi ölçeği — referansta 1526px genişlikte ölçülen değerler vw'ye çevrildi:
+ * dev başlık 203px (13.31vw), ifade 45.3px (2.97vw), özellik metni 28.3px (1.86vw), sol boşluk 302px (19.8vw)
+ */
+.ed-title {
+  font-family: var(--font-ed-display);
+  font-weight: 700;
+  font-size: clamp(64px, 13.31vw, 260px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.ed-statement {
+  font-family: var(--font-ed-serif);
+  font-size: clamp(28px, 2.97vw, 58px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+.ed-body {
+  font-family: var(--font-ed-serif);
+  font-size: clamp(21px, 1.86vw, 36px);
+  line-height: 0.97;
+  letter-spacing: -0.03em;
+}
+.ed-label {
+  font-family: var(--font-ed-display);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.ed-small {
+  font-family: var(--font-ed-display);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.5;
+}
+/* Sol boşluk: sol sütun (indeks) genişliği */
+.ed-gutter {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+@media (min-width: 1024px) {
+  .ed-gutter {
+    padding-left: 19.8vw;
+    padding-right: 1vw;
   }
 }
 
+/* Noktalı tuval arka planı */
+.ed-dots {
+  background-image: radial-gradient(rgba(41, 41, 25, 0.22) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+@keyframes ed-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes ed-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ed-caret {
+  50% { opacity: 0; }
+}
+
+html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jost), Helvetica, Arial, sans-serif;
+}
+
+/* Halkaların sürekli dönüşü */
+@keyframes ring-spin {
+  to {
+    transform: rotate(1turn) translateZ(0);
+  }
+}
+
+/* Placeholder manken dönüşü: önden → yandan → arkadan → yandan.
+   Gerçek turntable videoları gelince kullanılmayacak. */
+@keyframes turntable {
+  0%,
+  100% {
+    transform: scaleX(1);
+    filter: brightness(1);
+  }
+  25%,
+  75% {
+    transform: scaleX(0.42);
+    filter: brightness(0.94);
+  }
+  50% {
+    transform: scaleX(1);
+    filter: brightness(0.86);
+  }
+}
+
+/*
+ * iMessage tarzı baloncuk kuyruğu (grubun son baloncuğunda). ::before baloncuk renginde kıvrım,
+ * ::after sayfa zemini renginde "oyuk" — kıvrımın dışını keser.
+ */
+.imsg-tail {
+  position: relative;
+}
+.imsg-tail::before,
+.imsg-tail::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 20px;
+}
+.imsg-tail.imsg-me::before {
+  right: -7px;
+  width: 20px;
+  background: var(--imsg-blue);
+  border-bottom-left-radius: 16px 14px;
+}
+.imsg-tail.imsg-me::after {
+  right: -26px;
+  width: 26px;
+  background: var(--background);
+  border-bottom-left-radius: 10px;
+}
+.imsg-tail.imsg-them::before {
+  left: -7px;
+  width: 20px;
+  background: var(--imsg-gray);
+  border-bottom-right-radius: 16px 14px;
+}
+.imsg-tail.imsg-them::after {
+  left: -26px;
+  width: 26px;
+  background: var(--background);
+  border-bottom-right-radius: 10px;
+}
+.imsg-font {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --imsg-blue: #0a84ff;
+  --imsg-gray: #e9e9eb;
+}
+
+/* Hero durum şeridi: liste iki kez basılı, yarısı kadar kayınca dikişsiz döner */
+@keyframes hero-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.hero-marquee {
+  animation: hero-marquee 38s linear infinite;
+}
+
+/* Özellikler bölümü: kameradaki tarama çizgisi ve ses dalgası çubukları */
+@keyframes feature-scan {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(440%);
+  }
+}
+.feature-scan {
+  animation: feature-scan 3.2s ease-in-out infinite;
+}
+@keyframes feature-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.feature-bar {
+  animation: feature-bar 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-scan,
+  .feature-bar,
+  .hero-marquee,
+  .ring-spin,
+  .turntable-spin {
+    animation: none !important;
+  }
 }
